@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="pa">
+<head>
+<meta charset="UTF-8">
+<title>MalwaLive1 Control Panel</title>
+
+<style>
+body{
+background:#111;
+color:white;
+font-family:Arial;
+margin:0;
+}
+
+.panel{
+width:95%;
+max-width:900px;
+margin:auto;
+padding:15px;
+background:linear-gradient(135deg,#001a4d,#003399,#000);
+border:3px solid gold;
+border-radius:15px;
+}
+
+h1,h2{
+text-align:center;
+color:#ffd700;
+}
+
+.box{
+background:#050505;
+border:2px solid gold;
+border-radius:12px;
+padding:12px;
+margin:12px 0;
+}
+
+input,textarea,select{
+width:95%;
+padding:10px;
+margin:5px;
+font-size:16px;
+border-radius:7px;
+}
+
+textarea{
+height:100px;
+}
+
+button{
+padding:10px;
+margin:5px;
+border:0;
+border-radius:8px;
+font-weight:bold;
+}
+
+.green{background:#00cc66;}
+.red{background:red;color:white;}
+.gold{background:#ffd700;}
+.blue{background:#0066ff;color:white;}
+</style>
+</head>
+
+<body>
+
+<div class="panel">
+
+<h1>🐦 MalwaLive1.Com Kabootarbazi LIVE</h1>
+
+
+<div class="box">
+<h2>📊 Scoreboard</h2>
+
+<input id="total" placeholder="ਕੁੱਲ ਕਬੂਤਰ">
+<input id="cut" placeholder="ਕੱਟੇ ਗਏ ਕਬੂਤਰ">
+<input id="time" placeholder="ਟਾਈਮ ਵਾਲੇ ਕਬੂਤਰ">
+<input id="weather" placeholder="Weather">
+
+<button class="gold" onclick="score()">UPDATE SCORE</button>
+</div>
+
+
+
+<div class="box">
+<h2>📺 Lower Third</h2>
+
+<input id="village" placeholder="ਪਿੰਡ ਦਾ ਨਾਮ">
+<input id="date" placeholder="Date">
+<input id="phone" placeholder="Contact">
+
+<textarea id="ticker" placeholder="Ticker Message"></textarea>
+
+<button class="gold" onclick="lower()">UPDATE LOWER THIRD</button>
+
+</div>
+
+
+
+
+<div class="box">
+
+<h2>🟢 ਉੱਡ ਰਹੇ ਕਬੂਤਰ</h2>
+
+<textarea id="fly"></textarea>
+
+<button class="green" onclick="saveFly()">SAVE</button>
+
+</div>
+
+
+
+
+<div class="box">
+
+<h2>🔴 ਕੱਟੇ ਗਏ ਕਬੂਤਰ</h2>
+
+<textarea id="cutList"></textarea>
+
+<button class="red" onclick="saveCut()">SAVE</button>
+
+</div>
+
+
+
+
+<div class="box">
+
+<h2>🟡 ਟਾਈਮ ਵਾਲੇ ਕਬੂਤਰ</h2>
+
+<textarea id="timeList"></textarea>
+
+<button class="gold" onclick="saveTime()">SAVE</button>
+
+</div>
+
+
+
+
+<div class="box">
+
+<h2>🔄 ਕਬੂਤਰ Move</h2>
+
+
+<select id="selectKab">
+<option>ਕਬੂਤਰ ਚੁਣੋ</option>
+</select>
+
+
+<br>
+
+<button class="red" onclick="toCut()">
+🟢 ਉੱਡ ਰਹੇ ➜ 🔴 ਕੱਟੇ
+</button>
+
+
+<button class="green" onclick="toFly()">
+🔴 ਕੱਟੇ ➜ 🟢 ਉੱਡ ਰਹੇ
+</button>
+
+
+<button class="gold" onclick="toTime()">
+🟢 ਉੱਡ ਰਹੇ ➜ 🟡 ਟਾਈਮ
+</button>
+
+
+<button class="green" onclick="timeToFly()">
+🟡 ਟਾਈਮ ➜ 🟢 ਉੱਡ ਰਹੇ
+</button>
+
+
+</div>
+
+
+
+
+<div class="box">
+
+<h2>🎥 Overlay</h2>
+
+<button class="green" onclick="show('lower')">
+Show Lower
+</button>
+
+<button class="red" onclick="hide('lower')">
+Hide Lower
+</button>
+
+
+<button class="green" onclick="show('side')">
+Show Sidebar
+</button>
+
+<button class="red" onclick="hide('side')">
+Hide Sidebar
+</button>
+
+
+<button class="green" onclick="show('upper')">
+Show Upper
+</button>
+
+<button class="red" onclick="hide('upper')">
+Hide Upper
+</button>
+
+</div>
+
+
+
+</div>
+
+
+
+<script>
+
+
+function score(){
+
+localStorage.total=total.value;
+localStorage.cut=cut.value;
+localStorage.time=time.value;
+localStorage.weather=weather.value;
+
+}
+
+
+
+function lower(){
+
+localStorage.village=village.value;
+localStorage.date=date.value;
+localStorage.phone=phone.value;
+localStorage.ticker=ticker.value;
+
+}
+
+
+
+
+function saveFly(){
+
+localStorage.flyingList=fly.value;
+updateDrop();
+
+}
+
+function saveCut(){
+
+localStorage.cutList=cutList.value;
+updateDrop();
+
+}
+
+function saveTime(){
+
+localStorage.timeList=timeList.value;
+updateDrop();
+
+}
+
+
+
+
+
+function updateDrop(){
+
+let all=[];
+
+[
+localStorage.flyingList,
+localStorage.cutList,
+localStorage.timeList
+
+].forEach(x=>{
+
+if(x){
+
+x.split("\n").forEach(n=>{
+if(n.trim()) all.push(n);
+});
+
+}
+
+});
+
+
+selectKab.innerHTML="<option>ਕਬੂਤਰ ਚੁਣੋ</option>";
+
+all.forEach(n=>{
+
+selectKab.innerHTML+=
+"<option>"+n+"</option>";
+
+});
+
+}
+
+
+
+
+function add(key){
+
+let old=localStorage[key]||"";
+
+localStorage[key]=old+"\n"+selectKab.value;
+
+}
+
+
+
+
+function toCut(){
+
+add("cutList");
+
+}
+
+
+function toFly(){
+
+add("flyingList");
+
+}
+
+
+function toTime(){
+
+add("timeList");
+
+}
+
+
+function timeToFly(){
+
+add("flyingList");
+
+}
+
+
+
+
+function show(x){
+
+localStorage[x+"Status"]="show";
+
+}
+
+
+function hide(x){
+
+localStorage[x+"Status"]="hide";
+
+}
+
+
+
+updateDrop();
+
+
+</script>
+
+</body>
+</html>

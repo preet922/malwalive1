@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="pa">
+
+<head>
+
+<meta charset="UTF-8">
+
+<title>MalwaLive1 Sidebar</title>
+
+
+<style>
+
+body{
+
+margin:0;
+background:transparent;
+overflow:hidden;
+font-family:Arial,sans-serif;
+
+}
+
+
+
+.sidebar{
+
+width:340px;
+height:100vh;
+
+padding:10px;
+
+display:flex;
+flex-direction:column;
+
+gap:12px;
+
+
+background:linear-gradient(
+180deg,
+#001a4d,
+#003399,
+#000
+);
+
+}
+
+
+
+
+.box{
+
+flex:1;
+
+background:rgba(0,0,0,.88);
+
+border-radius:15px;
+
+overflow:hidden;
+
+border:2px solid gold;
+
+box-shadow:0 0 15px gold;
+
+position:relative;
+
+}
+
+
+
+
+
+.header{
+
+height:42px;
+
+display:flex;
+
+align-items:center;
+
+justify-content:center;
+
+font-size:18px;
+
+font-weight:900;
+
+position:relative;
+
+}
+
+
+
+
+
+.green{
+
+background:#00ff66;
+
+color:#000;
+
+box-shadow:0 0 20px #00ff66;
+
+}
+
+
+
+.red{
+
+background:#ff0000;
+
+color:white;
+
+box-shadow:0 0 20px red;
+
+}
+
+
+
+.gold{
+
+background:#FFD700;
+
+color:#000;
+
+box-shadow:0 0 20px gold;
+
+}
+
+
+
+
+
+.logo{
+
+position:absolute;
+
+right:5px;
+
+bottom:5px;
+
+font-size:9px;
+
+padding:2px 6px;
+
+background:#000;
+
+color:#FFD700;
+
+border:1px solid gold;
+
+border-radius:10px;
+
+animation:blink 2s infinite;
+
+}
+
+
+
+@keyframes blink{
+
+50%{
+
+opacity:.35;
+
+}
+
+}
+
+
+
+
+
+.area{
+
+height:calc(100% - 42px);
+
+overflow:hidden;
+
+position:relative;
+
+}
+
+
+
+
+
+.list{
+
+position:absolute;
+
+width:100%;
+
+animation:scroll 35s linear infinite;
+
+}
+
+
+
+
+
+@keyframes scroll{
+
+
+0%{
+
+transform:translateY(100%);
+
+}
+
+
+100%{
+
+transform:translateY(-100%);
+
+}
+
+
+}
+
+
+
+
+
+.item{
+
+padding:8px;
+
+font-size:16px;
+
+font-weight:bold;
+
+color:white;
+
+border-bottom:1px solid #555;
+
+}
+
+
+
+
+
+.new{
+
+animation:newBlink 1s infinite;
+
+}
+
+
+
+@keyframes newBlink{
+
+
+50%{
+
+background:#FFD700;
+
+color:#000;
+
+}
+
+
+}
+
+
+
+</style>
+
+
+</head>
+
+
+
+<body>
+
+
+
+<div class="sidebar">
+
+
+
+
+
+<div class="box">
+
+
+<div class="header green">
+
+🐦 ਉੱਡ ਰਹੇ ਕਬੂਤਰ
+
+<span class="logo">
+MalwaLive1.Com
+</span>
+
+</div>
+
+
+<div class="area">
+
+<div id="fly" class="list"></div>
+
+</div>
+
+
+</div>
+
+
+
+
+
+
+
+<div class="box">
+
+
+<div class="header red">
+
+🔴 ਕੱਟੇ ਗਏ ਕਬੂਤਰ
+
+<span class="logo">
+MalwaLive1.Com
+</span>
+
+</div>
+
+
+<div class="area">
+
+<div id="cut" class="list"></div>
+
+</div>
+
+
+</div>
+
+
+
+
+
+
+
+
+<div class="box">
+
+
+<div class="header gold">
+
+⏱ ਟਾਈਮ ਵਾਲੇ ਕਬੂਤਰ
+
+<span class="logo">
+MalwaLive1.Com
+</span>
+
+</div>
+
+
+<div class="area">
+
+<div id="time" class="list"></div>
+
+</div>
+
+
+</div>
+
+
+
+
+
+</div>
+
+
+
+
+
+
+
+
+<script>
+
+
+
+let oldFly="";
+let oldCut="";
+let oldTime="";
+
+
+
+function makeList(data,old){
+
+
+let arr=data.split("\n")
+.filter(x=>x.trim()!="");
+
+
+
+return arr.map((x)=>{
+
+
+if(x==arr[arr.length-1] && data!=old){
+
+return `<div class="item new">${x}</div>`;
+
+}
+
+
+return `<div class="item">${x}</div>`;
+
+
+}).join("");
+
+}
+
+
+
+
+function load(){
+
+
+
+let fly =
+localStorage.getItem("flyingList") || "";
+
+let cut =
+localStorage.getItem("cutList") || "";
+
+let time =
+localStorage.getItem("timeList") || "";
+
+
+
+
+
+document.getElementById("fly").innerHTML=
+makeList(fly,oldFly);
+
+
+
+document.getElementById("cut").innerHTML=
+makeList(cut,oldCut);
+
+
+
+document.getElementById("time").innerHTML=
+makeList(time,oldTime);
+
+
+
+
+
+oldFly=fly;
+oldCut=cut;
+oldTime=time;
+
+
+
+}
+
+
+
+setInterval(load,1000);
+
+
+load();
+
+
+
+</script>
+
+
+
+</body>
+
+</html>

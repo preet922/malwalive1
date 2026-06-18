@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="pa">
+
+<head>
+
+<meta charset="UTF-8">
+
+<title>MalwaLive1 Upper Third</title>
+
+
+<style>
+
+body{
+
+margin:0;
+
+background:transparent;
+
+overflow:hidden;
+
+font-family:Arial,sans-serif;
+
+}
+
+
+
+.board{
+
+width:900px;
+
+height:135px;
+
+background:linear-gradient(
+90deg,
+#001a4d,
+#003399,
+#000
+);
+
+
+border:3px solid #FFD700;
+
+border-radius:15px;
+
+box-shadow:0 0 25px gold;
+
+padding:8px;
+
+}
+
+
+
+/* TITLE */
+
+.title{
+
+height:35px;
+
+display:flex;
+
+align-items:center;
+
+justify-content:center;
+
+
+font-size:22px;
+
+font-weight:900;
+
+
+color:#FFD700;
+
+
+position:relative;
+
+
+text-shadow:0 0 10px gold;
+
+}
+
+
+
+
+.logo{
+
+position:absolute;
+
+right:10px;
+
+bottom:3px;
+
+
+font-size:10px;
+
+
+padding:3px 7px;
+
+
+background:#000;
+
+
+color:#FFD700;
+
+
+border:1px solid gold;
+
+
+border-radius:10px;
+
+
+animation:blink 2s infinite;
+
+}
+
+
+
+@keyframes blink{
+
+50%{
+
+opacity:.35;
+
+}
+
+}
+
+
+
+
+
+.cards{
+
+display:flex;
+
+gap:10px;
+
+}
+
+
+
+.card{
+
+flex:1;
+
+height:72px;
+
+background:#050505;
+
+border-radius:12px;
+
+text-align:center;
+
+padding-top:8px;
+
+}
+
+
+
+.label{
+
+font-size:15px;
+
+color:#FFD700;
+
+font-weight:bold;
+
+}
+
+
+
+.number{
+
+font-size:30px;
+
+color:white;
+
+font-weight:900;
+
+margin-top:5px;
+
+}
+
+
+
+
+.total{
+
+border:2px solid #00ff66;
+
+box-shadow:0 0 15px #00ff66;
+
+}
+
+
+.cut{
+
+border:2px solid red;
+
+box-shadow:0 0 15px red;
+
+}
+
+
+.time{
+
+border:2px solid gold;
+
+box-shadow:0 0 15px gold;
+
+}
+
+
+.weather{
+
+border:2px solid #00ccff;
+
+box-shadow:0 0 15px #00ccff;
+
+}
+
+
+
+
+.change{
+
+animation:flash 1s;
+
+}
+
+
+
+@keyframes flash{
+
+50%{
+
+transform:scale(1.08);
+
+}
+
+}
+
+
+</style>
+
+</head>
+
+
+
+<body>
+
+
+
+<div class="board">
+
+
+<div class="title">
+
+🐦 ਕਬੂਤਰਬਾਜ਼ੀ LIVE
+
+
+<span class="logo">
+
+MalwaLive1.Com
+
+</span>
+
+
+</div>
+
+
+
+
+
+<div class="cards">
+
+
+
+<div class="card total">
+
+<div class="label">
+🟢 ਕੁੱਲ ਕਬੂਤਰ
+</div>
+
+<div class="number" id="total">
+0
+</div>
+
+</div>
+
+
+
+
+
+<div class="card cut">
+
+<div class="label">
+🔴 ਕੱਟੇ ਗਏ ਕਬੂਤਰ
+</div>
+
+<div class="number" id="cut">
+0
+</div>
+
+</div>
+
+
+
+
+
+
+<div class="card time">
+
+<div class="label">
+🟡 ਟਾਈਮ ਵਾਲੇ ਕਬੂਤਰ
+</div>
+
+<div class="number" id="time">
+0
+</div>
+
+</div>
+
+
+
+
+
+
+<div class="card weather">
+
+<div class="label">
+🌤 Weather
+</div>
+
+<div class="number" id="weather">
+32°C
+</div>
+
+</div>
+
+
+
+</div>
+
+
+</div>
+
+
+
+
+
+
+
+
+<script>
+
+
+let old="";
+
+
+
+function update(){
+
+
+
+let t =
+localStorage.getItem("total") || "0";
+
+
+let c =
+localStorage.getItem("cut") || "0";
+
+
+let tm =
+localStorage.getItem("time") || "0";
+
+
+let w =
+localStorage.getItem("weather") || "32°C";
+
+
+
+let now=t+c+tm+w;
+
+
+
+if(now!=old){
+
+
+
+document.getElementById("total").innerHTML=t;
+
+
+document.getElementById("cut").innerHTML=c;
+
+
+document.getElementById("time").innerHTML=tm;
+
+
+document.getElementById("weather").innerHTML=w;
+
+
+
+document.querySelector(".board")
+.classList.add("change");
+
+
+
+setTimeout(()=>{
+
+document.querySelector(".board")
+.classList.remove("change");
+
+},1000);
+
+
+
+old=now;
+
+
+}
+
+
+}
+
+
+
+setInterval(update,1000);
+
+
+update();
+
+
+
+</script>
+
+
+
+</body>
+
+</html>
